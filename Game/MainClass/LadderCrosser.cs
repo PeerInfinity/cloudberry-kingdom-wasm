@@ -61,7 +61,7 @@ namespace CloudberryKingdom
         /// <summary>After crossing, the bob walks to the recording's start (within LadderArrive px) for at most LadderArriveMax steps.</summary>
         public const float LadderArrive = 12;
         public const int LadderArriveMax = 90;
-        /// <summary>⚖ Robert 2026-11-07: a re-sync that would move the bob more than this falls back to the respawn + note.</summary>
+        /// <summary>⚖ the maintainer 2026-11-07: a re-sync that would move the bob more than this falls back to the respawn + note.</summary>
         public const float LadderResyncCap = 150;
         /// <summary>Default rehearsal budget: at most this many tries; stop once this many have crossed.</summary>
         public const int LadderDefaultBudget = 144, LadderDefaultKeep = 6;
@@ -1029,7 +1029,7 @@ namespace CloudberryKingdom
                 {
                     bool arrived = Math.Abs(c.Goal.X - b.Core.Data.Position.X) <= LadderArrive + 1 && b.MyPhsx.OnGround;
                     // Arrived, or the walk left the ground (a ledge): the re-sync at once, before the bob falls. A re-sync
-                    // that would move the bob more than LadderResyncCap px is no walk-through: fall back (Robert's cap).
+                    // that would move the bob more than LadderResyncCap px is no walk-through: fall back (the maintainer's cap).
                     if (arrived || !b.MyPhsx.OnGround || c.StageSteps >= LadderArriveMax) return ResyncCheck(level, b, c);
                     return null;
                 }
